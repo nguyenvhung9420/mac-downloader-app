@@ -7,6 +7,7 @@ public enum MediaPlatform: String, Codable, CaseIterable, Sendable {
     case facebookVideo
     case instagramPost
     case instagramReel
+    case threads
     case youtube
     case tiktok
     case twitterX
@@ -46,6 +47,9 @@ public enum MediaPlatform: String, Codable, CaseIterable, Sendable {
             lower.contains("instagram.com/stories/") {
             return .instagramReel
         }
+        if lower.contains("threads.com") || lower.contains("threads.net") {
+            return .threads
+        }
         if lower.contains("youtube.com") || lower.contains("youtu.be/") {
             return .youtube
         }
@@ -66,6 +70,7 @@ public enum MediaPlatform: String, Codable, CaseIterable, Sendable {
         case .facebookVideo: return "Facebook Video"
         case .instagramPost: return "Instagram Post"
         case .instagramReel: return "Instagram Reel"
+        case .threads: return "Threads"
         case .youtube: return "YouTube"
         case .tiktok: return "TikTok"
         case .twitterX: return "X / Twitter"
@@ -81,6 +86,7 @@ public enum MediaPlatform: String, Codable, CaseIterable, Sendable {
         case .facebookVideo: return "video.fill"
         case .instagramPost: return "square.stack.fill"
         case .instagramReel: return "film.fill"
+        case .threads: return "at"
         case .youtube: return "play.tv.fill"
         case .tiktok: return "music.note"
         case .twitterX: return "bubble.left.and.bubble.right.fill"
@@ -94,6 +100,8 @@ public enum MediaPlatform: String, Codable, CaseIterable, Sendable {
             return "blue"
         case .instagramPost, .instagramReel:
             return "pink"
+        case .threads:
+            return "purple"
         case .youtube:
             return "red"
         case .tiktok:

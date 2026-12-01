@@ -51,7 +51,23 @@ public enum MediaDownloadCoordinator {
         let galleryDlPath = ToolLocator.findBinary(named: "gallery-dl", customPath: settings.customGalleryDlPath)
         let ffmpegPath = ToolLocator.findBinary(named: "ffmpeg", customPath: settings.customFFmpegPath)
 
-        // 1. Direct Facebook post patterns before unauthenticated redirect resolution
+        // 1. Direct Threads URLs (/share/..., /@user/post/...)
+        let lowerOrig = origURL.lowercased()
+        if lowerOrig.contains("threads.com") || lowerOrig.contains("threads.net") {
+            callbacks.onLog("Routing Threads URL to native Threads extractor...")
+            let res = try await ThreadsExtractor.downloadPost(
+                url: origURL,
+                settings: settings,
+                onLog: callbacks.onLog,
+                onStatus: callbacks.onStatus,
+                onProgress: callbacks.onProgress
+            )
+            callbacks.onResolvedURL(res.resolvedURL)
+            callbacks.onPublisher(res.publisher)
+            return res
+        }
+
+        // 2. Direct Facebook post patterns before unauthenticated redirect resolution
         if isFacebookPostURL(origURL) {
             callbacks.onLog("Routing Facebook post URL to native post/album extractor...")
             let res = try await FacebookExtractor.downloadPost(
@@ -176,6 +192,7 @@ public enum MediaDownloadCoordinator {
                         settings: settings,
                         useCookies: usedCookies,
                         onLog: callbacks.onLog,
+                        onStatus: callbacks.onStatus,
                         onProgress: callbacks.onProgress
                     )
                     if !files.isEmpty {

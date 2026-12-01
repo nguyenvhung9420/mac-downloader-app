@@ -99,6 +99,10 @@ public enum ChromiumCookieStore {
     }
 
     public static func loadFacebookCookies(settings: AppSettings) async throws -> [HTTPCookie] {
+        try await loadCookies(settings: settings, domainSuffixes: [".facebook.com"])
+    }
+
+    public static func loadCookies(settings: AppSettings, domainSuffixes: [String]) async throws -> [HTTPCookie] {
         switch settings.cookieSource {
         case .none:
             return []
@@ -107,16 +111,26 @@ public enum ChromiumCookieStore {
             guard !path.isEmpty else {
                 throw CookieStoreError.cookiesFileNotFound("(empty path)")
             }
-            return try loadNetscapeCookies(fromFile: path, domainSuffix: "facebook.com")
+            var combined: [HTTPCookie] = []
+            for suffix in domainSuffixes {
+                combined.append(contentsOf: try loadNetscapeCookies(fromFile: path, domainSuffix: suffix))
+            }
+            return combined
         case .chrome, .brave, .edge, .chromium, .vivaldi:
-            return try await loadChromiumCookies(
-                source: settings.cookieSource,
-                profile: settings.browserProfile,
-                domainSuffix: ".facebook.com"
-            )
+            var combined: [HTTPCookie] = []
+            for suffix in domainSuffixes {
+                let normalized = suffix.hasPrefix(".") ? suffix : ".\(suffix)"
+                let list = try await loadChromiumCookies(
+                    source: settings.cookieSource,
+                    profile: settings.browserProfile,
+                    domainSuffix: normalized
+                )
+                combined.append(contentsOf: list)
+            }
+            return combined
         case .firefox, .safari:
             throw CookieStoreError.unsupportedSource(
-                "Direct Facebook Story/Post extraction reads cookies from Chromium browsers (Chrome, Brave, Edge, Chromium, Vivaldi) or a Netscape cookies.txt file. Select Google Chrome or a cookies.txt file in Settings → Authentication."
+                "Direct browser extraction reads cookies from Chromium browsers (Chrome, Brave, Edge, Chromium, Vivaldi) or a Netscape cookies.txt file. Select Google Chrome or a cookies.txt file in Settings → Authentication."
             )
         }
     }

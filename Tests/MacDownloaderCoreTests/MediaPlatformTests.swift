@@ -36,6 +36,14 @@ final class MediaPlatformTests: XCTestCase {
             .instagramReel
         )
         XCTAssertEqual(
+            MediaPlatform.classify(urlString: "https://www.threads.com/share/_tJ4oORQs"),
+            .threads
+        )
+        XCTAssertEqual(
+            MediaPlatform.classify(urlString: "https://www.threads.net/@biris_/post/DgMFEU3EvBn"),
+            .threads
+        )
+        XCTAssertEqual(
             MediaPlatform.classify(urlString: "https://youtu.be/dQw4w9WgXcQ"),
             .youtube
         )

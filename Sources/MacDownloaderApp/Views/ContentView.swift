@@ -601,6 +601,7 @@ private func platformColor(_ platform: MediaPlatform) -> Color {
     switch platform.accentToken {
     case "blue": return .blue
     case "pink": return .pink
+    case "purple": return .purple
     case "red": return .red
     case "teal": return .teal
     case "indigo": return .indigo
