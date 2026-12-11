@@ -181,6 +181,82 @@ public enum ChromiumCookieStore {
         }
     }
 
+    public static func testInstagramAuth(settings: AppSettings) async -> CookieDiagnosticResult {
+        do {
+            let cookies = try await loadCookies(settings: settings, domainSuffixes: [".instagram.com"])
+            let names = Set(cookies.map(\.name))
+            let hasSession = names.contains("sessionid")
+            guard !cookies.isEmpty else {
+                return CookieDiagnosticResult(
+                    success: false,
+                    cookieCount: 0,
+                    hasFacebookUserCookie: false,
+                    message: "No instagram.com cookies found in \(settings.cookieSource.displayName)."
+                )
+            }
+            guard hasSession else {
+                return CookieDiagnosticResult(
+                    success: false,
+                    cookieCount: cookies.count,
+                    hasFacebookUserCookie: false,
+                    message: "Loaded \(cookies.count) instagram.com cookies, but `sessionid` is missing — sign in to Instagram in \(settings.cookieSource.displayName)."
+                )
+            }
+
+            let session = makeAuthenticatedSession(cookies: cookies)
+            var req = URLRequest(url: URL(string: "https://www.instagram.com/api/v1/accounts/current_user/?edit=true")!)
+            req.timeoutInterval = 15
+            req.setValue(
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                forHTTPHeaderField: "User-Agent"
+            )
+            req.setValue("936619743392459", forHTTPHeaderField: "X-IG-App-ID")
+            req.setValue(cookieHeader(for: cookies), forHTTPHeaderField: "Cookie")
+
+            let (data, response) = try await session.data(for: req)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            if status == 200,
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let user = json["user"] as? [String: Any],
+               let username = user["username"] as? String {
+                return CookieDiagnosticResult(
+                    success: true,
+                    cookieCount: cookies.count,
+                    hasFacebookUserCookie: false,
+                    message: "Instagram session active as @\(username) (\(cookies.count) cookies)."
+                )
+            }
+
+            return CookieDiagnosticResult(
+                success: false,
+                cookieCount: cookies.count,
+                hasFacebookUserCookie: false,
+                message: "Loaded \(cookies.count) instagram.com cookies, but Instagram rejected the session (HTTP \(status)). Open https://www.instagram.com/ in \(settings.cookieSource.displayName) and sign in again."
+            )
+        } catch let err as CookieStoreError {
+            let needsFDA: Bool
+            if case .fullDiskAccessRequired = err {
+                needsFDA = true
+            } else {
+                needsFDA = false
+            }
+            return CookieDiagnosticResult(
+                success: false,
+                cookieCount: 0,
+                hasFacebookUserCookie: false,
+                message: err.localizedDescription,
+                requiresFullDiskAccess: needsFDA
+            )
+        } catch {
+            return CookieDiagnosticResult(
+                success: false,
+                cookieCount: 0,
+                hasFacebookUserCookie: false,
+                message: error.localizedDescription
+            )
+        }
+    }
+
     public static func cookieHeader(for cookies: [HTTPCookie]) -> String {
         cookies.map { "\($0.name)=\($0.value)" }.joined(separator: "; ")
     }

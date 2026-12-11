@@ -100,6 +100,13 @@ private struct AuthenticationSettingsTab: View {
                     }
                     .disabled(viewModel.isCheckingCookies)
 
+                    Button {
+                        Task { await viewModel.runInstagramCookieDiagnostic() }
+                    } label: {
+                        Text("Test Instagram Cookies")
+                    }
+                    .disabled(viewModel.isCheckingCookies)
+
                     Button("Open Full Disk Access Settings") {
                         viewModel.openFullDiskAccessSettings()
                     }

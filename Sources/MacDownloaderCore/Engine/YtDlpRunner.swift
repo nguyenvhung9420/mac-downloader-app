@@ -72,7 +72,7 @@ public struct VideoStreamCodecs: Equatable, Sendable {
 
 public enum YtDlpRunner {
     private static let authKeywords = [
-        "login", "logged in", "cookies", "private", "sign in",
+        "login", "log in", "logged in", "cookies", "private", "sign in",
         "authentication", "checkpoint", "401", "403", "unable to extract",
         "no video formats", "cannot parse data",
     ]

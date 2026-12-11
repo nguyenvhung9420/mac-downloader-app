@@ -127,24 +127,30 @@ public enum MediaDownloadCoordinator {
         try FileManager.default.createDirectory(atPath: settings.outputDirectory, withIntermediateDirectories: true)
 
         // 5. Instagram /p/ carousel posts: gallery-dl first (downloads all slides cleanly)
+        var triedGalleryDl = false
+        var galleryDlFirstError: DownloadEngineError?
         if resolvedURL.lowercased().contains("instagram.com/p/"), let galleryDlPath {
+            triedGalleryDl = true
             callbacks.onStatus(.downloading, "Downloading Instagram post via gallery-dl...")
-            if let gFiles = try await tryGalleryDlFirst(
+            let gAttempt = try await tryGalleryDlFirst(
                 url: resolvedURL,
                 outputDir: settings.outputDirectory,
                 galleryDlPath: galleryDlPath,
                 settings: settings,
                 onLog: callbacks.onLog
-            ) {
-                let pub = inferPublisherFromFilename(gFiles.first?.filename) ?? "instagram"
+            )
+            if !gAttempt.files.isEmpty {
+                let pub = inferPublisherFromFilename(gAttempt.files.first?.filename) ?? "instagram"
                 callbacks.onPublisher(pub)
-                return ExtractionResult(resolvedURL: resolvedURL, publisher: pub, savedFiles: gFiles)
+                return ExtractionResult(resolvedURL: resolvedURL, publisher: pub, savedFiles: gAttempt.files)
             }
+            galleryDlFirstError = gAttempt.error
             callbacks.onLog("Falling back to yt-dlp...")
         }
 
         // 6. Primary yt-dlp path (without cookies first, then retry with cookies if auth is needed)
         var usedCookies = false
+        var ytDlpAuthFailureReason: String?
         if let ytDlpPath {
             callbacks.onStatus(.resolving, "Inspecting media metadata with yt-dlp...")
             var meta = try await YtDlpRunner.fetchMetadataJSON(
@@ -167,6 +173,13 @@ public enum MediaDownloadCoordinator {
                         settings: settings,
                         useCookies: true
                     )
+                }
+                if meta.json == nil, YtDlpRunner.needsAuth(meta.stderr) {
+                    let cleanErr = meta.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !cleanErr.isEmpty {
+                        ytDlpAuthFailureReason = cleanErr
+                        callbacks.onLog("yt-dlp (with cookies) note: \(String(cleanErr.prefix(300)))")
+                    }
                 }
             }
 
@@ -206,8 +219,12 @@ public enum MediaDownloadCoordinator {
             callbacks.onLog("yt-dlp not found — skipping yt-dlp step.")
         }
 
-        // 7. Fallback to gallery-dl
-        if let galleryDlPath {
+        // 7. Fallback to gallery-dl (skip if Step 5 already ran gallery-dl for this URL)
+        if triedGalleryDl {
+            if let galleryDlFirstError {
+                throw galleryDlFirstError
+            }
+        } else if let galleryDlPath {
             callbacks.onStatus(.downloading, "Downloading via gallery-dl...")
             var gRes = try await GalleryDlRunner.download(
                 url: resolvedURL,
@@ -233,11 +250,29 @@ public enum MediaDownloadCoordinator {
                 callbacks.onPublisher(pub)
                 return ExtractionResult(resolvedURL: resolvedURL, publisher: pub, savedFiles: gRes.files)
             }
-            let detail = String(gRes.stderr.trimmingCharacters(in: .whitespacesAndNewlines).prefix(400))
-            throw DownloadEngineError.commandFailed(
-                tool: "gallery-dl",
+            let friendly = GalleryDlRunner.friendlyError(
                 exitCode: gRes.exitCode,
-                detail: detail.isEmpty ? "No files downloaded." : detail
+                stderr: gRes.stderr,
+                browserName: settings.cookieSource.displayName
+            )
+            if case .authRequired = friendly {
+                throw friendly
+            }
+            if let ytDlpAuthFailureReason {
+                let platformLabel = MediaPlatform.classify(urlString: resolvedURL).displayName
+                let browserLabel = settings.cookieSource == .none ? "a browser session or cookies.txt" : settings.cookieSource.displayName
+                throw DownloadEngineError.authRequired(
+                    "\(platformLabel) requires a logged-in \(browserLabel) account for this post (\(String(ytDlpAuthFailureReason.prefix(200))))."
+                )
+            }
+            throw friendly
+        }
+
+        if let ytDlpAuthFailureReason {
+            let platformLabel = MediaPlatform.classify(urlString: resolvedURL).displayName
+            let browserLabel = settings.cookieSource == .none ? "a browser session or cookies.txt" : settings.cookieSource.displayName
+            throw DownloadEngineError.authRequired(
+                "\(platformLabel) requires a logged-in \(browserLabel) account for this post (\(String(ytDlpAuthFailureReason.prefix(200))))."
             )
         }
 
@@ -286,7 +321,7 @@ public enum MediaDownloadCoordinator {
         galleryDlPath: String,
         settings: AppSettings,
         onLog: @escaping @Sendable (String) -> Void
-    ) async throws -> [DownloadedFile]? {
+    ) async throws -> (files: [DownloadedFile], error: DownloadEngineError?) {
         onLog("Trying gallery-dl (no cookies)...")
         var gRes = try await GalleryDlRunner.download(
             url: url,
@@ -308,9 +343,14 @@ public enum MediaDownloadCoordinator {
             )
         }
         if gRes.exitCode == 0 && !gRes.files.isEmpty {
-            return gRes.files
+            return (gRes.files, nil)
         }
-        return nil
+        let err = GalleryDlRunner.friendlyError(
+            exitCode: gRes.exitCode,
+            stderr: gRes.stderr,
+            browserName: settings.cookieSource.displayName
+        )
+        return ([], err)
     }
 
     private static func inferPublisherFromFilename(_ filename: String?) -> String? {

@@ -36,12 +36,71 @@ public enum GalleryDlRunner {
         args.append(contentsOf: cookieArguments(settings: settings, useCookies: useCookies))
         args.append(url)
 
-        let res = try await ProcessRunner.run(executablePath: galleryDlPath, arguments: args) { line in
+        let res = try await ProcessRunner.run(
+            executablePath: galleryDlPath,
+            arguments: args,
+            environment: ["PYTHONWARNINGS": "ignore"]
+        ) { line in
             onLog(line)
         }
 
         let files = parseSavedFiles(from: res.stdout)
         return (files, res.exitCode, res.stderr)
+    }
+
+    public static func friendlyError(
+        exitCode: Int32,
+        stderr: String,
+        browserName: String
+    ) -> DownloadEngineError {
+        let cleaned = stripPythonWarnings(stderr)
+        let lower = cleaned.lowercased()
+        let sourceLabel = browserName.isEmpty ? "browser" : browserName
+
+        let instagramAuthPatterns = [
+            "http redirect to home page",
+            "http redirect to login page",
+            "http redirect to challenge page",
+            "require_login",
+        ]
+        if instagramAuthPatterns.contains(where: { lower.contains($0) }) {
+            return .authRequired(
+                "Instagram rejected or expired your \(sourceLabel) session (redirected to Instagram home/login/challenge). Open https://www.instagram.com/ in \(sourceLabel), sign in or dismiss any security check, wait a few seconds, then click Retry."
+            )
+        }
+
+        if lower.contains("[tiktok]") &&
+            (lower.contains("you may need cookies") ||
+             lower.contains("log in") ||
+             lower.contains("login") ||
+             lower.contains("failed to extract video urls")) {
+            return .authRequired(
+                "TikTok requires a logged-in \(sourceLabel) account for this post (it may be age- or content-restricted). Open https://www.tiktok.com/ in \(sourceLabel), sign in, wait a few seconds, then click Retry."
+            )
+        }
+
+        let detail = cleaned.isEmpty ? "No files downloaded." : String(cleaned.prefix(400))
+        if exitCode == 0 {
+            return .noMediaFound(detail)
+        }
+        return .commandFailed(tool: "gallery-dl", exitCode: exitCode, detail: detail)
+    }
+
+    public static func stripPythonWarnings(_ stderr: String) -> String {
+        stderr
+            .components(separatedBy: .newlines)
+            .filter { line in
+                let trimmed = line.trimmingCharacters(in: .whitespaces)
+                if trimmed.isEmpty { return false }
+                if trimmed.contains("NotOpenSSLWarning") ||
+                    trimmed.contains("urllib3/issues/3020") ||
+                    trimmed == "warnings.warn(" {
+                    return false
+                }
+                return true
+            }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     public static func parseSavedFiles(from stdout: String) -> [DownloadedFile] {

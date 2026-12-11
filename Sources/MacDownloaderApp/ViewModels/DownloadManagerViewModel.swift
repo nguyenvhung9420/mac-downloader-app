@@ -380,9 +380,21 @@ public final class DownloadManagerViewModel {
     }
 
     public func runCookieDiagnostic() async {
+        await runDiagnostic {
+            await ChromiumCookieStore.testFacebookAuth(settings: settings)
+        }
+    }
+
+    public func runInstagramCookieDiagnostic() async {
+        await runDiagnostic {
+            await ChromiumCookieStore.testInstagramAuth(settings: settings)
+        }
+    }
+
+    private func runDiagnostic(_ check: () async -> CookieDiagnosticResult) async {
         isCheckingCookies = true
         await ChromiumCookieStore.clearKeychainCache()
-        let result = await ChromiumCookieStore.testFacebookAuth(settings: settings)
+        let result = await check()
         cookieDiagnostic = result
         showFullDiskAccessBanner = result.requiresFullDiskAccess
         isCheckingCookies = false
