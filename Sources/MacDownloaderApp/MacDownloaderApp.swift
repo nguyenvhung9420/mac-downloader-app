@@ -13,7 +13,7 @@ struct MacDownloaderApp: App {
     @State private var viewModel = DownloadManagerViewModel()
 
     var body: some Scene {
-        WindowGroup("MacDownloader") {
+        WindowGroup("La Vitrine: Mac") {
             ContentView(viewModel: viewModel)
         }
         .defaultSize(width: 980, height: 680)
@@ -23,7 +23,7 @@ struct MacDownloaderApp: App {
         }
 
         MenuBarExtra(
-            "MacDownloader",
+            "La Vitrine: Mac",
             systemImage: viewModel.activeCount > 0 ? "arrow.down.circle.dotted" : "arrow.down.circle.fill"
         ) {
             MenuBarView(viewModel: viewModel)

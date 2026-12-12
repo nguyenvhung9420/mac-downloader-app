@@ -1,0 +1,681 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D00000000000000000000069 /* ChromiumCookieStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000068 /* ChromiumCookieStore.swift */; };
+		D0000000000000000000006B /* FacebookExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000006A /* FacebookExtractor.swift */; };
+		D0000000000000000000006D /* GalleryDlRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000006C /* GalleryDlRunner.swift */; };
+		D0000000000000000000006F /* MediaDownloadCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000006E /* MediaDownloadCoordinator.swift */; };
+		D00000000000000000000071 /* ThreadsExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000070 /* ThreadsExtractor.swift */; };
+		D00000000000000000000073 /* ToolInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000072 /* ToolInstaller.swift */; };
+		D00000000000000000000075 /* YtDlpRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000074 /* YtDlpRunner.swift */; };
+		D00000000000000000000077 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000076 /* AppSettings.swift */; };
+		D00000000000000000000079 /* DownloadJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000078 /* DownloadJob.swift */; };
+		D0000000000000000000007B /* MediaPlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000007A /* MediaPlatform.swift */; };
+		D0000000000000000000007D /* FilenameSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000007C /* FilenameSanitizer.swift */; };
+		D0000000000000000000007F /* MagicByteValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000007E /* MagicByteValidator.swift */; };
+		D00000000000000000000081 /* ProcessRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000080 /* ProcessRunner.swift */; };
+		D00000000000000000000083 /* ToolLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000082 /* ToolLocator.swift */; };
+		D00000000000000000000085 /* MacDownloaderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000084 /* MacDownloaderApp.swift */; };
+		D00000000000000000000087 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000086 /* main.swift */; };
+		D00000000000000000000089 /* DownloadManagerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000088 /* DownloadManagerViewModel.swift */; };
+		D0000000000000000000008B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000008A /* ContentView.swift */; };
+		D0000000000000000000008D /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000008C /* MenuBarView.swift */; };
+		D0000000000000000000008F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000008E /* SettingsView.swift */; };
+		D00000000000000000000091 /* FacebookParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000090 /* FacebookParserTests.swift */; };
+		D00000000000000000000093 /* FilenameSanitizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000092 /* FilenameSanitizerTests.swift */; };
+		D00000000000000000000095 /* GalleryDlRunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000094 /* GalleryDlRunnerTests.swift */; };
+		D00000000000000000000097 /* MagicByteValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000096 /* MagicByteValidatorTests.swift */; };
+		D00000000000000000000099 /* MediaPlatformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000098 /* MediaPlatformTests.swift */; };
+		D0000000000000000000009B /* NetscapeCookiesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000009A /* NetscapeCookiesTests.swift */; };
+		D0000000000000000000009D /* ThreadsParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000009C /* ThreadsParserTests.swift */; };
+		D0000000000000000000009F /* YtDlpRunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000009E /* YtDlpRunnerTests.swift */; };
+		D000000000000000000000A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F000000000000000000000A0 /* Assets.xcassets */; };
+		D000000000000000000000A7 /* libMacDownloaderCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C00000000000000000000066 /* libMacDownloaderCore.a */; };
+		D000000000000000000000A8 /* libMacDownloaderCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C00000000000000000000066 /* libMacDownloaderCore.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E000000000000000000000BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PRJ00000000000000000000D1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000002;
+			remoteInfo = MacDownloaderCore;
+		};
+		E000000000000000000000C1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PRJ00000000000000000000D1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000002;
+			remoteInfo = MacDownloaderCore;
+		};
+		E000000000000000000000C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PRJ00000000000000000000D1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000001;
+			remoteInfo = MacDownloader;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C00000000000000000000065 /* MacDownloader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacDownloader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00000000000000000000066 /* libMacDownloaderCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMacDownloaderCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00000000000000000000067 /* MacDownloaderCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacDownloaderCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000068 /* ChromiumCookieStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromiumCookieStore.swift; sourceTree = "<group>"; };
+		F0000000000000000000006A /* FacebookExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacebookExtractor.swift; sourceTree = "<group>"; };
+		F0000000000000000000006C /* GalleryDlRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryDlRunner.swift; sourceTree = "<group>"; };
+		F0000000000000000000006E /* MediaDownloadCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaDownloadCoordinator.swift; sourceTree = "<group>"; };
+		F00000000000000000000070 /* ThreadsExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadsExtractor.swift; sourceTree = "<group>"; };
+		F00000000000000000000072 /* ToolInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolInstaller.swift; sourceTree = "<group>"; };
+		F00000000000000000000074 /* YtDlpRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YtDlpRunner.swift; sourceTree = "<group>"; };
+		F00000000000000000000076 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		F00000000000000000000078 /* DownloadJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadJob.swift; sourceTree = "<group>"; };
+		F0000000000000000000007A /* MediaPlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlatform.swift; sourceTree = "<group>"; };
+		F0000000000000000000007C /* FilenameSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameSanitizer.swift; sourceTree = "<group>"; };
+		F0000000000000000000007E /* MagicByteValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicByteValidator.swift; sourceTree = "<group>"; };
+		F00000000000000000000080 /* ProcessRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessRunner.swift; sourceTree = "<group>"; };
+		F00000000000000000000082 /* ToolLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolLocator.swift; sourceTree = "<group>"; };
+		F00000000000000000000084 /* MacDownloaderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDownloaderApp.swift; sourceTree = "<group>"; };
+		F00000000000000000000086 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		F00000000000000000000088 /* DownloadManagerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManagerViewModel.swift; sourceTree = "<group>"; };
+		F0000000000000000000008A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F0000000000000000000008C /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		F0000000000000000000008E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F00000000000000000000090 /* FacebookParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacebookParserTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000092 /* FilenameSanitizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameSanitizerTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000094 /* GalleryDlRunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryDlRunnerTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000096 /* MagicByteValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicByteValidatorTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000098 /* MediaPlatformTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlatformTests.swift; sourceTree = "<group>"; };
+		F0000000000000000000009A /* NetscapeCookiesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetscapeCookiesTests.swift; sourceTree = "<group>"; };
+		F0000000000000000000009C /* ThreadsParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadsParserTests.swift; sourceTree = "<group>"; };
+		F0000000000000000000009E /* YtDlpRunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YtDlpRunnerTests.swift; sourceTree = "<group>"; };
+		F000000000000000000000A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F000000000000000000000A2 /* Xcode-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Xcode-Info.plist"; sourceTree = "<group>"; };
+		F000000000000000000000A3 /* MacDownloader.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacDownloader.entitlements; sourceTree = "<group>"; };
+		F000000000000000000000A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F000000000000000000000A5 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		F000000000000000000000A6 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		P000000000000000000000B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D000000000000000000000A7 /* libMacDownloaderCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		P000000000000000000000BB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		P000000000000000000000BD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D000000000000000000000A8 /* libMacDownloaderCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G000000000000000000000A9 /* Cookies */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000068 /* ChromiumCookieStore.swift */,
+			);
+			path = Cookies;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AA /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000006A /* FacebookExtractor.swift */,
+				F0000000000000000000006C /* GalleryDlRunner.swift */,
+				F0000000000000000000006E /* MediaDownloadCoordinator.swift */,
+				F00000000000000000000070 /* ThreadsExtractor.swift */,
+				F00000000000000000000072 /* ToolInstaller.swift */,
+				F00000000000000000000074 /* YtDlpRunner.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000076 /* AppSettings.swift */,
+				F00000000000000000000078 /* DownloadJob.swift */,
+				F0000000000000000000007A /* MediaPlatform.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AC /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000007C /* FilenameSanitizer.swift */,
+				F0000000000000000000007E /* MagicByteValidator.swift */,
+				F00000000000000000000080 /* ProcessRunner.swift */,
+				F00000000000000000000082 /* ToolLocator.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AD /* MacDownloaderCore */ = {
+			isa = PBXGroup;
+			children = (
+				G000000000000000000000A9 /* Cookies */,
+				G000000000000000000000AA /* Engine */,
+				G000000000000000000000AB /* Models */,
+				G000000000000000000000AC /* Utilities */,
+			);
+			path = MacDownloaderCore;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AE /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000088 /* DownloadManagerViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000AF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000008A /* ContentView.swift */,
+				F0000000000000000000008C /* MenuBarView.swift */,
+				F0000000000000000000008E /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B0 /* MacDownloaderApp */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000084 /* MacDownloaderApp.swift */,
+				F00000000000000000000086 /* main.swift */,
+				G000000000000000000000AE /* ViewModels */,
+				G000000000000000000000AF /* Views */,
+			);
+			path = MacDownloaderApp;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B1 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				G000000000000000000000B0 /* MacDownloaderApp */,
+				G000000000000000000000AD /* MacDownloaderCore */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B2 /* MacDownloaderCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000090 /* FacebookParserTests.swift */,
+				F00000000000000000000092 /* FilenameSanitizerTests.swift */,
+				F00000000000000000000094 /* GalleryDlRunnerTests.swift */,
+				F00000000000000000000096 /* MagicByteValidatorTests.swift */,
+				F00000000000000000000098 /* MediaPlatformTests.swift */,
+				F0000000000000000000009A /* NetscapeCookiesTests.swift */,
+				F0000000000000000000009C /* ThreadsParserTests.swift */,
+				F0000000000000000000009E /* YtDlpRunnerTests.swift */,
+			);
+			path = MacDownloaderCoreTests;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B3 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				G000000000000000000000B2 /* MacDownloaderCoreTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F000000000000000000000A0 /* Assets.xcassets */,
+				F000000000000000000000A2 /* Xcode-Info.plist */,
+				F000000000000000000000A3 /* MacDownloader.entitlements */,
+				F000000000000000000000A4 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C00000000000000000000065 /* MacDownloader.app */,
+				C00000000000000000000066 /* libMacDownloaderCore.a */,
+				C00000000000000000000067 /* MacDownloaderCoreTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G000000000000000000000B6 = {
+			isa = PBXGroup;
+			children = (
+				F000000000000000000000A6 /* Package.swift */,
+				F000000000000000000000A5 /* README.md */,
+				G000000000000000000000B4 /* Resources */,
+				G000000000000000000000B1 /* Sources */,
+				G000000000000000000000B3 /* Tests */,
+				G000000000000000000000B5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000001 /* MacDownloader */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL00000000000000000000CA /* Build configuration list for PBXNativeTarget "MacDownloader" */;
+			buildPhases = (
+				P000000000000000000000B7 /* Sources */,
+				P000000000000000000000B8 /* Frameworks */,
+				P000000000000000000000B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E100000000000000000000C0 /* PBXTargetDependency */,
+			);
+			name = MacDownloader;
+			productName = MacDownloader;
+			productReference = C00000000000000000000065 /* MacDownloader.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000002 /* MacDownloaderCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL00000000000000000000CD /* Build configuration list for PBXNativeTarget "MacDownloaderCore" */;
+			buildPhases = (
+				P000000000000000000000BA /* Sources */,
+				P000000000000000000000BB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacDownloaderCore;
+			productName = MacDownloaderCore;
+			productReference = C00000000000000000000066 /* libMacDownloaderCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		A10000000000000000000003 /* MacDownloaderCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CL00000000000000000000D0 /* Build configuration list for PBXNativeTarget "MacDownloaderCoreTests" */;
+			buildPhases = (
+				P000000000000000000000BC /* Sources */,
+				P000000000000000000000BD /* Frameworks */,
+				P000000000000000000000BE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E100000000000000000000C2 /* PBXTargetDependency */,
+				E100000000000000000000C4 /* PBXTargetDependency */,
+			);
+			name = MacDownloaderCoreTests;
+			productName = MacDownloaderCoreTests;
+			productReference = C00000000000000000000067 /* MacDownloaderCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PRJ00000000000000000000D1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A10000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A10000000000000000000003 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A10000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = CL00000000000000000000C7 /* Build configuration list for PBXProject "MacDownloader" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en-GB";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en-GB",
+				en,
+				Base,
+			);
+			mainGroup = G000000000000000000000B6;
+			productRefGroup = G000000000000000000000B5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000001 /* MacDownloader */,
+				A10000000000000000000002 /* MacDownloaderCore */,
+				A10000000000000000000003 /* MacDownloaderCoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		P000000000000000000000B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D000000000000000000000A1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		P000000000000000000000BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		P000000000000000000000B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D00000000000000000000085 /* MacDownloaderApp.swift in Sources */,
+				D00000000000000000000087 /* main.swift in Sources */,
+				D00000000000000000000089 /* DownloadManagerViewModel.swift in Sources */,
+				D0000000000000000000008B /* ContentView.swift in Sources */,
+				D0000000000000000000008D /* MenuBarView.swift in Sources */,
+				D0000000000000000000008F /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		P000000000000000000000BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D00000000000000000000069 /* ChromiumCookieStore.swift in Sources */,
+				D0000000000000000000006B /* FacebookExtractor.swift in Sources */,
+				D0000000000000000000006D /* GalleryDlRunner.swift in Sources */,
+				D0000000000000000000006F /* MediaDownloadCoordinator.swift in Sources */,
+				D00000000000000000000071 /* ThreadsExtractor.swift in Sources */,
+				D00000000000000000000073 /* ToolInstaller.swift in Sources */,
+				D00000000000000000000075 /* YtDlpRunner.swift in Sources */,
+				D00000000000000000000077 /* AppSettings.swift in Sources */,
+				D00000000000000000000079 /* DownloadJob.swift in Sources */,
+				D0000000000000000000007B /* MediaPlatform.swift in Sources */,
+				D0000000000000000000007D /* FilenameSanitizer.swift in Sources */,
+				D0000000000000000000007F /* MagicByteValidator.swift in Sources */,
+				D00000000000000000000081 /* ProcessRunner.swift in Sources */,
+				D00000000000000000000083 /* ToolLocator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		P000000000000000000000BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D00000000000000000000091 /* FacebookParserTests.swift in Sources */,
+				D00000000000000000000093 /* FilenameSanitizerTests.swift in Sources */,
+				D00000000000000000000095 /* GalleryDlRunnerTests.swift in Sources */,
+				D00000000000000000000097 /* MagicByteValidatorTests.swift in Sources */,
+				D00000000000000000000099 /* MediaPlatformTests.swift in Sources */,
+				D0000000000000000000009B /* NetscapeCookiesTests.swift in Sources */,
+				D0000000000000000000009D /* ThreadsParserTests.swift in Sources */,
+				D0000000000000000000009F /* YtDlpRunnerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E100000000000000000000C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000002 /* MacDownloaderCore */;
+			targetProxy = E000000000000000000000BF /* PBXContainerItemProxy */;
+		};
+		E100000000000000000000C2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000002 /* MacDownloaderCore */;
+			targetProxy = E000000000000000000000C1 /* PBXContainerItemProxy */;
+		};
+		E100000000000000000000C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000001 /* MacDownloader */;
+			targetProxy = E000000000000000000000C3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CFG00000000000000000000C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CFG00000000000000000000C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CFG00000000000000000000C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/MacDownloader.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PTCF6B5CR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Resources/Xcode-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "La Vitrine: Mac";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hungnguy.lavitrine.mac;
+				PRODUCT_NAME = MacDownloader;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CFG00000000000000000000C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/MacDownloader.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PTCF6B5CR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Resources/Xcode-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "La Vitrine: Mac";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hungnguy.lavitrine.mac;
+				PRODUCT_NAME = MacDownloader;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CFG00000000000000000000CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_MODULE_NAME = MacDownloaderCore;
+				PRODUCT_NAME = MacDownloaderCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CFG00000000000000000000CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_MODULE_NAME = MacDownloaderCore;
+				PRODUCT_NAME = MacDownloaderCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CFG00000000000000000000CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hungnguy.lavitrine.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacDownloader.app/Contents/MacOS/MacDownloader";
+			};
+			name = Debug;
+		};
+		CFG00000000000000000000CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hungnguy.lavitrine.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacDownloader.app/Contents/MacOS/MacDownloader";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CL00000000000000000000C7 /* Build configuration list for PBXProject "MacDownloader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFG00000000000000000000C5 /* Debug */,
+				CFG00000000000000000000C6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL00000000000000000000CA /* Build configuration list for PBXNativeTarget "MacDownloader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFG00000000000000000000C8 /* Debug */,
+				CFG00000000000000000000C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL00000000000000000000CD /* Build configuration list for PBXNativeTarget "MacDownloaderCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFG00000000000000000000CB /* Debug */,
+				CFG00000000000000000000CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CL00000000000000000000D0 /* Build configuration list for PBXNativeTarget "MacDownloaderCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFG00000000000000000000CE /* Debug */,
+				CFG00000000000000000000CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PRJ00000000000000000000D1 /* Project object */;
+}

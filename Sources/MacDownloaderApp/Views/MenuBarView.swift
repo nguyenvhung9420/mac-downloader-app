@@ -9,7 +9,7 @@ struct MenuBarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("MacDownloader")
+                Text("La Vitrine: Mac")
                     .font(.headline)
                 Spacer()
                 if viewModel.activeCount > 0 {

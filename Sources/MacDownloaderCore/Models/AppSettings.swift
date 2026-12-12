@@ -80,9 +80,10 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var autoDetectClipboard: Bool
 
     public static var defaultOutputDirectory: String {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Downloads", isDirectory: true)
-            .path
+        FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first?.path
+            ?? FileManager.default.homeDirectoryForCurrentUser
+                .appendingPathComponent("Downloads", isDirectory: true)
+                .path
     }
 
     public init(

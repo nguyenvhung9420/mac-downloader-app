@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
-    <string>en</string>
+    <string>en-GB</string>
     <key>CFBundleDisplayName</key>
-    <string>MacDownloader</string>
+    <string>La Vitrine: Mac</string>
     <key>CFBundleExecutable</key>
     <string>MacDownloader</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.hungng.MacDownloader</string>
+    <string>com.hungnguy.lavitrine.mac</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>

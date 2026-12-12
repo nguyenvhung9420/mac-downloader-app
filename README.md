@@ -17,6 +17,20 @@ Native macOS SwiftUI media downloader built around the silent downloading workfl
 
 ## Build & Run
 
+### Option 1: Open, Sign & Archive in Xcode (Recommended for Distribution)
+
+1. Open `/Users/hungng/Repos/MacDownloader/MacDownloader.xcodeproj` in Xcode:
+   ```bash
+   open /Users/hungng/Repos/MacDownloader/MacDownloader.xcodeproj
+   ```
+2. Select the **MacDownloader** target → **Signing & Capabilities**:
+   - The registered app metadata is preconfigured: display name **La Vitrine: Mac**, Bundle Identifier **`com.hungnguy.lavitrine.mac`**, and primary language **`en-GB`** (adjust the Bundle Identifier or **Team** if needed).
+   - Choose your **Team** linked to `com.hungnguy.lavitrine.mac`.
+   - **App Sandbox** is enabled (`Resources/MacDownloader.entitlements`) for App Store Connect / TestFlight validation with outbound network, Downloads folder, and user-selected file read/write entitlements.
+3. Run (`⌘R`), test (`⌘U`), or choose **Product → Archive** to sign and export `MacDownloader.app`.
+
+### Option 2: Swift Package Manager / CLI Build
+
 ```bash
 # Run unit tests
 swift test

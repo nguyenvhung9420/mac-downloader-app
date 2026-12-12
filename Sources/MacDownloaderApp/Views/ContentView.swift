@@ -24,7 +24,7 @@ struct ContentView: View {
             } else if viewModel.showFullDiskAccessBanner {
                 WarningBanner(
                     icon: "lock.shield.fill",
-                    message: "macOS blocked reading browser cookies. Grant Full Disk Access to MacDownloader or switch to a cookies.txt file in Settings.",
+                    message: "macOS blocked reading browser cookies. Grant Full Disk Access to La Vitrine: Mac or switch to a cookies.txt file in Settings.",
                     buttonTitle: "Open Full Disk Access",
                     action: { viewModel.openFullDiskAccessSettings() }
                 )
